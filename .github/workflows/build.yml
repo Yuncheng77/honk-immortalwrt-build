@@ -95,10 +95,10 @@ jobs:
           CONFIG_DEBUG_INFO_BTF=y
           EOF
 
-      - name: Prepare kernel
+      - name: Configure and compile kernel
         working-directory: openwrt
         run: |
-          make target/linux/prepare V=s
+          make -j2 target/linux/compile V=s
 
       - name: Verify kernel configuration
         working-directory: openwrt
